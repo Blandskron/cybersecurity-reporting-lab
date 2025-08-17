@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend_insecure
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend_insecure/uploads:/app/uploads
+      - ./backend_insecure/data:/app/data
+    environment:
+      - APP_ENV=lab
+      - INCIDENT_SEED=true
+    restart: unless-stopped
